@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="APIRESTFULL.Views.PageListPersons"
+    Title="Lista Personas">
+
+    <VerticalStackLayout Padding="10">
+
+        <Button x:Name="btnNueva"
+                Text="Nueva Persona"
+                Clicked="NuevaPersona_Clicked"
+                Margin="0,0,0,10" />
+
+        <CollectionView x:Name="ListaPersonas"
+                        SelectionMode="Single"
+                        SelectionChanged="ListaPersonas_SelectionChanged">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="5" CornerRadius="8" BorderColor="LightGray">
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="{Binding Nombres}" FontAttributes="Bold" FontSize="Medium" TextColor="Black"/>
+                            <Label Text="{Binding Telefono}" FontSize="Small" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net8.0-android;net8.0-ios;net8.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">
+			$(TargetFrameworks);net8.0-windows10.0.19041.0
+		</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>APIRESTFULL</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<ApplicationTitle>APIRESTFULL</ApplicationTitle>
+		<ApplicationId>com.companyname.apirestfull</ApplicationId>
+
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<MauiImage Include="Resources\Images\**" />
+		<MauiFont Include="Resources\Fonts\*" />
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- TODAS LAS PÁGINAS XAML -->
+	<ItemGroup>
+		<MauiXaml Update="Views\PageCreatePerson.xaml" Generator="MSBuild:Compile" />
+		<MauiXaml Update="Views\PageEditPerson.xaml" Generator="MSBuild:Compile" />
+		<MauiXaml Update="Views\PageListPersons.xaml" Generator="MSBuild:Compile" />
+		<MauiXaml Update="Views\PageViewPerson.xaml" Generator="MSBuild:Compile" />
+	</ItemGroup>
+
+	<!-- TODOS LOS CODE-BEHIND -->
+	<ItemGroup>
+		<Compile Update="Views\PageCreatePerson.xaml.cs">
+			<DependentUpon>PageCreatePerson.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\PageEditPerson.xaml.cs">
+			<DependentUpon>PageEditPerson.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\PageListPersons.xaml.cs">
+			<DependentUpon>PageListPersons.xaml</DependentUpon>
+		</Compile>
+		<Compile Update="Views\PageViewPerson.xaml.cs">
+			<DependentUpon>PageViewPerson.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.1" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+	</ItemGroup>
+
+</Project>

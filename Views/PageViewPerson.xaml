@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="APIRESTFULL.Views.PageViewPerson"
+    Title="Detalle de Persona"
+    x:DataType="models:Personas"
+    xmlns:models="clr-namespace:APIRESTFULL.Models">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Frame CornerRadius="75"
+               HeightRequest="150"
+               WidthRequest="150"
+               HorizontalOptions="Center"
+               Padding="0"
+               IsClippedToBounds="True">
+            <Image x:Name="ImgFoto"
+                   Source="{Binding Foto}"
+                   Aspect="AspectFill"/>
+        </Frame>
+
+        <Button Text="Seleccionar Foto" Clicked="BtnFoto_Clicked" HorizontalOptions="Center" />
+
+        <Entry x:Name="TxtNombres"
+               Placeholder="Nombres"
+               Text="{Binding Nombres}" />
+
+        <Entry x:Name="TxtApellidos"
+               Placeholder="Apellidos"
+               Text="{Binding Apellidos}" />
+
+        <Entry x:Name="TxtDireccion"
+               Placeholder="Dirección"
+               Text="{Binding Direccion}" />
+
+        <Entry x:Name="TxtTelefono"
+               Placeholder="Teléfono"
+               Text="{Binding Telefono}"
+               Keyboard="Telephone" />
+
+        <Grid ColumnDefinitions="*,*" Margin="0,20,0,0">
+            <Button Grid.Column="0"
+                    Text="Guardar Cambios"
+                    Clicked="BtnGuardar_Clicked"
+                    BackgroundColor="Green" />
+
+            <Button Grid.Column="1"
+                    Text="Eliminar"
+                    Clicked="BtnEliminar_Clicked"
+                    BackgroundColor="Red"
+                    Margin="10,0,0,0"/>
+        </Grid>
+
+    </VerticalStackLayout>
+</ContentPage>
